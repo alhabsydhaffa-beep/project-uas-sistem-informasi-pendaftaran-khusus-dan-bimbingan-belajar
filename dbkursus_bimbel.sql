@@ -1,11 +1,11 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
+-- Dump SQL phpMyAdmin
+-- versi 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2026 at 04:37 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Waktu pembuatan: 02 Des 2026 pukul 04:37
+-- Versi server: 10.4.32-MariaDB
+-- Versi PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `dbkursus_bimbel`
+-- Basis data: `dbkursus_bimbel`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `jadwal`
+-- Struktur tabel untuk tabel `jadwal`
 --
 
 CREATE TABLE `jadwal` (
@@ -39,7 +39,7 @@ CREATE TABLE `jadwal` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `kursus`
+-- Struktur tabel untuk tabel `kursus`
 --
 
 CREATE TABLE `kursus` (
@@ -50,7 +50,7 @@ CREATE TABLE `kursus` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `kursus`
+-- Menyimpan data untuk tabel `kursus`
 --
 
 INSERT INTO `kursus` (`id_kursus`, `nama_kursus`, `deskripsi`, `harga`) VALUES
@@ -65,7 +65,7 @@ INSERT INTO `kursus` (`id_kursus`, `nama_kursus`, `deskripsi`, `harga`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `pendaftaran`
+-- Struktur tabel untuk tabel `pendaftaran`
 --
 
 CREATE TABLE `pendaftaran` (
@@ -77,7 +77,7 @@ CREATE TABLE `pendaftaran` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `pendaftaran`
+-- Menyimpan data untuk tabel `pendaftaran`
 --
 
 INSERT INTO `pendaftaran` (`id_pendaftaran`, `id_siswa`, `id_kursus`, `tanggal_daftar`, `status_pembayaran`) VALUES
@@ -87,7 +87,7 @@ INSERT INTO `pendaftaran` (`id_pendaftaran`, `id_siswa`, `id_kursus`, `tanggal_d
 -- --------------------------------------------------------
 
 --
--- Table structure for table `pengajar`
+-- Struktur tabel untuk tabel `pengajar`
 --
 
 CREATE TABLE `pengajar` (
@@ -100,7 +100,7 @@ CREATE TABLE `pengajar` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `siswa`
+-- Struktur tabel untuk tabel `siswa`
 --
 
 CREATE TABLE `siswa` (
@@ -112,7 +112,7 @@ CREATE TABLE `siswa` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `siswa`
+-- Menyimpan data untuk tabel `siswa`
 --
 
 INSERT INTO `siswa` (`id_siswa`, `nama`, `email`, `telepon`, `alamat`) VALUES
@@ -122,7 +122,7 @@ INSERT INTO `siswa` (`id_siswa`, `nama`, `email`, `telepon`, `alamat`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Struktur tabel untuk tabel `users`
 --
 
 CREATE TABLE `users` (
@@ -137,18 +137,18 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `users`
+-- Menyimpan data untuk tabel `users`
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
 (1, 'Administrator', 'admin@bimbel.test', NULL, '$2y$12$uFeSW4E7gfn951.7HmgtYOxz49F8DL8Om1sSXPiPpBLsmG9Rk5hDm', NULL, '2026-11-11 06:35:47', '2026-11-11 06:35:47');
 
 --
--- Indexes for dumped tables
+-- Indeks untuk tabel yang di-dump
 --
 
 --
--- Indexes for table `jadwal`
+-- Indeks untuk tabel `jadwal`
 --
 ALTER TABLE `jadwal`
   ADD PRIMARY KEY (`id_jadwal`),
@@ -156,13 +156,13 @@ ALTER TABLE `jadwal`
   ADD KEY `id_pengajar` (`id_pengajar`);
 
 --
--- Indexes for table `kursus`
+-- Indeks untuk tabel `kursus`
 --
 ALTER TABLE `kursus`
   ADD PRIMARY KEY (`id_kursus`);
 
 --
--- Indexes for table `pendaftaran`
+-- Indeks untuk tabel `pendaftaran`
 --
 ALTER TABLE `pendaftaran`
   ADD PRIMARY KEY (`id_pendaftaran`),
@@ -170,78 +170,78 @@ ALTER TABLE `pendaftaran`
   ADD KEY `id_kursus` (`id_kursus`);
 
 --
--- Indexes for table `pengajar`
+-- Indeks untuk tabel `pengajar`
 --
 ALTER TABLE `pengajar`
   ADD PRIMARY KEY (`id_pengajar`);
 
 --
--- Indexes for table `siswa`
+-- Indeks untuk tabel `siswa`
 --
 ALTER TABLE `siswa`
   ADD PRIMARY KEY (`id_siswa`),
   ADD UNIQUE KEY `email` (`email`);
 
 --
--- Indexes for table `users`
+-- Indeks untuk tabel `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `users_email_unique` (`email`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT untuk tabel yang di-dump
 --
 
 --
--- AUTO_INCREMENT for table `jadwal`
+-- AUTO_INCREMENT untuk tabel `jadwal`
 --
 ALTER TABLE `jadwal`
   MODIFY `id_jadwal` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `kursus`
+-- AUTO_INCREMENT untuk tabel `kursus`
 --
 ALTER TABLE `kursus`
   MODIFY `id_kursus` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
--- AUTO_INCREMENT for table `pendaftaran`
+-- AUTO_INCREMENT untuk tabel `pendaftaran`
 --
 ALTER TABLE `pendaftaran`
   MODIFY `id_pendaftaran` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT for table `pengajar`
+-- AUTO_INCREMENT untuk tabel `pengajar`
 --
 ALTER TABLE `pengajar`
   MODIFY `id_pengajar` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `siswa`
+-- AUTO_INCREMENT untuk tabel `siswa`
 --
 ALTER TABLE `siswa`
   MODIFY `id_siswa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT untuk tabel `users`
 --
 ALTER TABLE `users`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- Constraints for dumped tables
+-- Batasan (constraint) untuk tabel yang di-dump
 --
 
 --
--- Constraints for table `jadwal`
+-- Batasan (constraint) untuk tabel `jadwal`
 --
 ALTER TABLE `jadwal`
   ADD CONSTRAINT `jadwal_ibfk_1` FOREIGN KEY (`id_kursus`) REFERENCES `kursus` (`id_kursus`) ON DELETE CASCADE,
   ADD CONSTRAINT `jadwal_ibfk_2` FOREIGN KEY (`id_pengajar`) REFERENCES `pengajar` (`id_pengajar`) ON DELETE SET NULL;
 
 --
--- Constraints for table `pendaftaran`
+-- Batasan (constraint) untuk tabel `pendaftaran`
 --
 ALTER TABLE `pendaftaran`
   ADD CONSTRAINT `pendaftaran_ibfk_1` FOREIGN KEY (`id_siswa`) REFERENCES `siswa` (`id_siswa`) ON DELETE CASCADE,
